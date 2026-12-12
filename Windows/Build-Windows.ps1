@@ -1,7 +1,8 @@
 param([string]$OutputName = 'PulseControllerStudio.exe')
 $ErrorActionPreference = 'Stop'
 
-$sdkVersion = (& dotnet --version 2>$null).Trim()
+$sdkVersion = (& dotnet --version 2>$null | Out-String).Trim()
+Write-Host "Detected .NET SDK version: '$sdkVersion'"
 if ($sdkVersion -notmatch '^10\.') {
     throw '.NET 10 SDK bulunamadı. .NET 10 SDK kurup betiği yeniden çalıştır.'
 }
