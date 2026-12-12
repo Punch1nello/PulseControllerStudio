@@ -1,0 +1,11 @@
+# Build output and release binaries are attached to GitHub Releases, not source history.
+Windows/bin/
+Windows/obj/
+Windows/PulseControllerStudio.exe
+Linux/PulseControllerStudio-x86_64.AppImage
+Linux/Linux-Source/__pycache__/
+Linux/Linux-Source/build/
+Linux/Linux-Source/dist/
+Linux/Linux-Source/*.spec
+release-assets/
+*.py[cod]

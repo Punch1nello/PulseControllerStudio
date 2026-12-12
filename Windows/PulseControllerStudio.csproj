@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <StartupObject>PulseForm</StartupObject>
+    <AssemblyName>PulseControllerStudio</AssemblyName>
+    <ApplicationIcon>PulseControllerStudio.ico</ApplicationIcon>
+    <RootNamespace>PulseControllerStudio</RootNamespace>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <DebugType>none</DebugType>
+    <DebugSymbols>false</DebugSymbols>
+    <ViiperInstallerPath Condition="'$(ViiperInstallerPath)' == ''">$(Temp)/viiper-windows-amd64.exe</ViiperInstallerPath>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="$(ViiperInstallerPath)" LogicalName="ViiperInstaller" />
+    <PackageReference Include="HidSharp" Version="2.6.4" />
+  </ItemGroup>
+</Project>

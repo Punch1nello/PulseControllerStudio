@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="430" viewBox="0 0 1200 430" role="img" aria-labelledby="title desc">
+  <title id="title">Giriş ve çıkış eşleme akışı</title>
+  <desc id="desc">Klavye, fare, PlayStation ve Xbox girdileri düzenlenebilir eşlemelerden geçerek sanal kontrolcüye veya klavyeye gider.</desc>
+  <defs>
+    <linearGradient id="panel" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#111927"/><stop offset="1" stop-color="#0b1019"/></linearGradient>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="7" refY="5" orient="auto"><path d="M0 0l10 5-10 5z" fill="#75cfff"/></marker>
+  </defs>
+  <rect width="1200" height="430" rx="24" fill="#090c12"/>
+  <text x="54" y="58" fill="#f1f5ff" font-family="Segoe UI,Arial,sans-serif" font-size="25" font-weight="700">GİRİŞİ SEÇ · EŞLEMEYİ DÜZENLE · OYUNDA KULLAN</text>
+  <g font-family="Segoe UI,Arial,sans-serif">
+    <rect x="48" y="98" width="280" height="270" rx="20" fill="url(#panel)" stroke="#29364c"/>
+    <text x="76" y="136" fill="#85d8ff" font-size="15" font-weight="700" letter-spacing="2">GİRİŞLER</text>
+    <rect x="76" y="158" width="222" height="47" rx="12" fill="#19243a"/><text x="96" y="188" fill="#e4edff" font-size="17">⌨  Klavye tuşları</text>
+    <rect x="76" y="216" width="222" height="47" rx="12" fill="#19243a"/><text x="96" y="246" fill="#e4edff" font-size="17">🖱  Tık · tekerlek · hareket</text>
+    <rect x="76" y="274" width="222" height="47" rx="12" fill="#19243a"/><text x="96" y="304" fill="#e4edff" font-size="17">◉  PlayStation / Xbox</text>
+
+    <path d="M344 231h76" fill="none" stroke="#75cfff" stroke-width="4" marker-end="url(#arrow)"/>
+    <rect x="438" y="98" width="330" height="270" rx="20" fill="url(#panel)" stroke="#435d89" stroke-width="2"/>
+    <text x="468" y="136" fill="#85d8ff" font-size="15" font-weight="700" letter-spacing="2">ÖZELLEŞTİRİLEBİLİR PROFİL</text>
+    <rect x="468" y="158" width="270" height="48" rx="10" fill="#161f2e" stroke="#28374f"/>
+    <text x="486" y="188" fill="#f4f7ff" font-size="16">W  →  Sol çubuk yukarı</text>
+    <rect x="468" y="218" width="270" height="48" rx="10" fill="#161f2e" stroke="#28374f"/>
+    <text x="486" y="248" fill="#f4f7ff" font-size="16">Fare sol tık  →  RT</text>
+    <rect x="468" y="278" width="270" height="48" rx="10" fill="#161f2e" stroke="#28374f"/>
+    <text x="486" y="308" fill="#f4f7ff" font-size="16">Fare hareketi  →  Sağ çubuk</text>
+
+    <path d="M786 231h76" fill="none" stroke="#75cfff" stroke-width="4" marker-end="url(#arrow)"/>
+    <rect x="880" y="98" width="270" height="270" rx="20" fill="url(#panel)" stroke="#29364c"/>
+    <text x="910" y="136" fill="#85d8ff" font-size="15" font-weight="700" letter-spacing="2">OYUN ÇIKIŞI</text>
+    <g transform="translate(926 176)" fill="none" stroke="#dce7ff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M48 45h102c22 0 36 13 45 39l15 51c5 18-13 29-26 16l-33-31H47l-33 31c-13 13-31 2-26-16l15-51c9-26 23-39 45-39z"/>
+      <path d="M47 83v39M28 102h38"/><circle cx="165" cy="88" r="7" fill="#75cfff"/><circle cx="187" cy="108" r="7" fill="#9aabff"/>
+    </g>
+    <text x="919" y="337" fill="#aebbd6" font-size="16">Sanal Xbox / PlayStation</text>
+  </g>
+</svg>

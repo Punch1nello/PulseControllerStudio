@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="320" viewBox="0 0 1200 320" role="img" aria-labelledby="title desc">
+  <title id="title">Windows ve Linux platform desteği</title>
+  <desc id="desc">Windows sürümü VIIPER ile sanal kontrolcü sağlar; Linux sürümü evdev ve uinput kullanır.</desc>
+  <rect width="1200" height="320" rx="24" fill="#090c12"/>
+  <g font-family="Segoe UI,Arial,sans-serif">
+    <rect x="36" y="32" width="550" height="256" rx="20" fill="#111927" stroke="#334667"/>
+    <rect x="64" y="58" width="54" height="54" rx="14" fill="#1b2a48" stroke="#6484c0"/>
+    <path d="M76 85h10l6-11 8 22 8-15 6 4h10" fill="none" stroke="#82dfff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="139" y="83" fill="#f0f4ff" font-size="22" font-weight="700">WINDOWS 10/11 · x64</text>
+    <text x="139" y="108" fill="#90a2c4" font-size="15">Tek EXE · .NET ve VIIPER kurulum bileşeni dahil</text>
+    <g fill="#dce7ff" font-size="16">
+      <text x="70" y="160">✓  İlk açılışta sürücü kurulum ekranı</text>
+      <text x="70" y="196">✓  XInput sanal Xbox çıkışı</text>
+      <text x="70" y="232">✓  Klavye ve fare olaylarını eşleme</text>
+      <text x="70" y="268">✓  Kısayol ve yerel profiller</text>
+    </g>
+    <rect x="614" y="32" width="550" height="256" rx="20" fill="#111927" stroke="#334667"/>
+    <rect x="642" y="58" width="54" height="54" rx="14" fill="#1b2a48" stroke="#6484c0"/>
+    <path d="M656 74h24v23h-24zM662 103h12" fill="none" stroke="#82dfff" stroke-width="3" stroke-linejoin="round"/>
+    <text x="717" y="83" fill="#f0f4ff" font-size="22" font-weight="700">LINUX · x86_64</text>
+    <text x="717" y="108" fill="#90a2c4" font-size="15">Tek AppImage · evdev/uinput uygulama paketinde</text>
+    <g fill="#dce7ff" font-size="16">
+      <text x="648" y="160">✓  İlk açılışta grafiksel izin kurulumu</text>
+      <text x="648" y="196">✓  /dev/input kaynaklarından giriş</text>
+      <text x="648" y="232">✓  uinput sanal kontrolcü çıkışı</text>
+      <text x="648" y="268">i  Adaptif tetik ve titreşim desteklenmez</text>
+    </g>
+  </g>
+</svg>

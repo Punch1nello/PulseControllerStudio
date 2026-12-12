@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Pulse Controller Studio izinlerini ayarla
+Comment=Sanal kontrolcü için Linux izin kurulumunu bir kez çalıştır
+Exec=sh -c "exec bash \"\\$(dirname -- \"\\$1\")/Setup-Linux-Permissions.sh\"" -- %k
+Icon=preferences-system
+Terminal=false
+Categories=Utility;
+StartupNotify=false
