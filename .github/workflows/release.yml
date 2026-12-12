@@ -1,0 +1,82 @@
+name: Build and publish release
+
+on:
+  create:
+  push:
+    branches:
+      - "release/**"
+
+permissions:
+  contents: write
+
+jobs:
+  build-windows:
+    if: github.event_name == 'push' || (github.event_name == 'create' && github.event.ref_type == 'branch' && startsWith(github.event.ref, 'release/'))
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.ref }}
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - name: Build the single-file Windows app
+        shell: pwsh
+        run: ./Windows/Build-Windows.ps1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows-x64
+          path: Windows/PulseControllerStudio.exe
+          if-no-files-found: error
+
+  build-linux:
+    if: github.event_name == 'push' || (github.event_name == 'create' && github.event.ref_type == 'branch' && startsWith(github.event.ref, 'release/'))
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.ref }}
+      - name: Install build prerequisites
+        run: sudo apt-get update && sudo apt-get install -y python3-tk python3-venv python3-pip curl
+      - name: Build the Linux AppImage
+        run: bash Linux/Linux-Source/Build-Linux.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: linux-x86_64
+          path: Linux/PulseControllerStudio-x86_64.AppImage
+          if-no-files-found: error
+
+  publish:
+    if: github.event_name == 'push' || (github.event_name == 'create' && github.event.ref_type == 'branch' && startsWith(github.event.ref, 'release/'))
+    needs: [build-windows, build-linux]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.ref }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: windows-x64
+          path: release-assets
+      - uses: actions/download-artifact@v4
+        with:
+          name: linux-x86_64
+          path: release-assets
+      - name: Prepare release files and checksums
+        run: |
+          mv release-assets/PulseControllerStudio.exe release-assets/PulseControllerStudio-Windows-x64.exe
+          mv release-assets/PulseControllerStudio-x86_64.AppImage release-assets/PulseControllerStudio-Linux-x86_64.AppImage
+          chmod +x release-assets/PulseControllerStudio-Linux-x86_64.AppImage
+          cd release-assets
+          sha256sum PulseControllerStudio-Windows-x64.exe PulseControllerStudio-Linux-x86_64.AppImage > SHA256SUMS.txt
+      - name: Create the v1.0.0 GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: >-
+          gh release create v1.0.0
+          release-assets/PulseControllerStudio-Windows-x64.exe
+          release-assets/PulseControllerStudio-Linux-x86_64.AppImage
+          release-assets/SHA256SUMS.txt
+          --title "Pulse Controller Studio 1.0.0"
+          --notes-file CHANGELOG.md
+          --target "$GITHUB_SHA"
